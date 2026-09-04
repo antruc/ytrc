@@ -4,8 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "prettier": "npx prettier src --check",
-    "lint": "npx eslint src",
+    "prettier": "npx prettier src esbuild.ts *.config.ts --check",
+    "lint": "npx eslint src esbuild.ts *.config.ts",
     "format": "npm run lint -- --fix && npm run prettier -- --write",
     "build": "tsx esbuild.ts",
     "dev": "tsx esbuild.ts development",
@@ -28,5 +28,9 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.59.3"
   },
-  "license": "GPL-3.0-only"
+  "license": "GPL-3.0-only",
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
 }
