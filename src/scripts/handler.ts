@@ -2,13 +2,14 @@ import sendKey from './sendKey.ts'
 import toggleIcon from './toggleIcon.ts'
 
 export default function handler(): void {
-  document.addEventListener('click', (event: MouseEvent): void => {
+  document.addEventListener('click', async (event: MouseEvent): Promise<void> => {
     const target: HTMLButtonElement = event.target as HTMLButtonElement
     const dataPost: string | undefined = target.dataset.post
     const dataToggle: string | undefined = target.dataset.toggle
     if (dataPost) {
-      sendKey(dataPost)
-      if (dataToggle) {
+      // Only toggle the icon if the POST succeeded, keeps icon in sync
+      const sent: boolean = await sendKey(dataPost)
+      if (sent && dataToggle) {
         toggleIcon(dataToggle)
       }
     }

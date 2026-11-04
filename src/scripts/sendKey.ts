@@ -1,15 +1,17 @@
-import showAlert from './showAlert.ts'
-
-export default async function sendKey(key: string): Promise<void> {
+export default async function sendKey(key: string): Promise<boolean> {
   try {
-    await fetch('http://192.168.1.75:5000', {
+    // Relative fetch, page is served by the board itself, same origin
+    await fetch('/', {
       method: 'POST',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8'
       },
-      body: key
+      body: key,
+      signal: AbortSignal.timeout(3000)
     })
+    return true
   } catch {
-    showAlert('Connection lost')
+    alert('Connection lost')
+    return false
   }
 }
