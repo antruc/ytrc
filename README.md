@@ -25,6 +25,9 @@ Change the properties inside settings:
 ```
 WIFI_SSID = "YOUR_WIFI_SSID"
 WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+IPV4 = "192.168.1.75"
+NETMASK = "255.255.255.0"
+GATEWAY = "192.168.1.1"
 ```
 
 # Build Client
