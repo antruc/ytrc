@@ -30,7 +30,10 @@ server.headers = {
 # Set up a keyboard device
 kbd = Keyboard(usb_hid.devices)
 
+# YouTube shortcuts. Names must match the data-post values in public/index.html.
+# Values are tuples because they are unpacked into kbd.send(), hence (Keycode.T,).
 KEYS = {
+    # Browser Back, so it also works outside playlists
     "previous": (Keycode.ALT, Keycode.LEFT_ARROW),
     "next": (Keycode.SHIFT, Keycode.N),
     "theater": (Keycode.T,),
@@ -46,7 +49,7 @@ KEYS = {
 }
 
 
-#  Route default static IP
+# Client page. Its assets are served automatically from the /static root.
 @server.route("/")
 def static(request: Request):
     return FileResponse(request, "/", "/static")
@@ -55,6 +58,7 @@ def static(request: Request):
 @server.route("/", POST)
 def button_press(request: Request):
     key = request.body.decode("utf8").strip()
+    # Allowlist: a client can only trigger the shortcuts above
     if key in KEYS:
         kbd.send(*KEYS[key])
     return Response(request)

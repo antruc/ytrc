@@ -5,6 +5,7 @@ body {
 #container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  /* dvh, not vh: follows the mobile address bar as it shows and hides */
   height: 100dvh;
 }
 .container-bt {
@@ -26,6 +27,8 @@ body {
     0 1px 3px rgba(0, 0, 0, 0.12),
     0 1px 2px rgba(0, 0, 0, 0.12);
 }
+/* Icon URLs are relative to the built CSS (public/img is copied next to it),
+   not to src. The .clicked variants are set by toggleIcon.ts. */
 .icon-previous {
   background-image: url('./img/previous.svg');
 }

@@ -3,8 +3,11 @@ import { parse, HTMLElement as ParserElement } from 'node-html-parser'
 import * as esbuild from 'esbuild'
 import open from 'open'
 
+// 'development' for `npm run dev`. `npm run build` passes nothing: production.
 process.env.NODE_ENV = process.argv[2]
 
+// Copies public/ and injects the bundle tags here, not in public/index.html,
+// because file names differ per build (app.js vs app.min.js).
 async function copyAndWrite(outdir: string, outfile: string): Promise<void> {
   await fs.emptyDir(outdir)
   await fs.copy('public', outdir)
@@ -37,6 +40,7 @@ async function copyAndWrite(outdir: string, outfile: string): Promise<void> {
 if (process.env.NODE_ENV === 'development') {
   await copyAndWrite('www', '')
 
+  // External SVGs: public/img is copied as is, so CSS URLs must stay untouched
   const ctx = await esbuild.context({
     entryPoints: ['./src/app.ts'],
     bundle: true,
@@ -52,6 +56,7 @@ if (process.env.NODE_ENV === 'development') {
   await ctx.serve({
     servedir: 'www'
   })
+  // esbuild's default port. It picks another one if 8000 is busy.
   console.log('Local: http://localhost:8000')
 
   await open('http://localhost:8000')
@@ -64,6 +69,7 @@ if (process.env.NODE_ENV === 'development') {
     minify: true,
     target: ['esnext'],
     external: ['*.svg'],
+    // Constant condition, lets minify drop reload.js from the bundle
     define: { 'window.IS_DEVELOPMENT': 'false' },
     outfile: 'static/app.min.js'
   })

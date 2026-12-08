@@ -9,6 +9,7 @@ export default async function sendKey(key: string): Promise<boolean> {
       body: key,
       signal: AbortSignal.timeout(3000)
     })
+    // Any HTTP response counts as sent, only network errors and timeouts throw
     return true
   } catch {
     alert('Connection lost')
